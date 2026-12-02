@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --scada-bg: #f1f5f9;
+  --scada-panel: #ffffff;
+  --scada-elevated: #f8fafc;
+  --scada-border: #cbd5e1;
+  --scada-grid-line: rgba(15, 23, 42, 0.05);
+  --scada-glow-emerald: rgba(16, 185, 129, 0.08);
+  --scada-glow-sky: rgba(14, 165, 233, 0.08);
+  --scada-scroll-track: #f1f5f9;
+  --scada-scroll-thumb: #cbd5e1;
+  --scada-scroll-thumb-hover: #94a3b8;
+}
+
+html.dark {
+  color-scheme: dark;
+  --scada-bg: #070b12;
+  --scada-panel: #0d131f;
+  --scada-elevated: #131c2e;
+  --scada-border: #1e293b;
+  --scada-grid-line: rgba(30, 41, 59, 0.25);
+  --scada-glow-emerald: rgba(16, 185, 129, 0.08);
+  --scada-glow-sky: rgba(56, 189, 248, 0.08);
+  --scada-scroll-track: #070b12;
+  --scada-scroll-thumb: #1e293b;
+  --scada-scroll-thumb-hover: #334155;
+}
+
+body {
+  background-color: var(--scada-bg);
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  color: #e2e8f0;
+}
+
+.scada-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, var(--scada-glow-emerald), transparent 36%),
+    radial-gradient(circle at 82% 8%, var(--scada-glow-sky), transparent 34%),
+    linear-gradient(to right, var(--scada-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--scada-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scada-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scada-scroll-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scada-scroll-thumb-hover);
+}
